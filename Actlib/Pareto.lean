@@ -2,41 +2,7 @@ import Mathlib
 
 noncomputable section
 
--- define g (x) = cos^2(x) + 5
-def g (x : ℝ) := (Real.cos x) ^ 2 + 5
-
-theorem easy_fact : g 0 = 6 := by
-  unfold g
-  simp
-  norm_num
-
-example : g 0 = 6 := by
-  unfold g
-  simp only [Real.cos_zero, one_pow]
-  norm_num
-
--- define f (x)  = (1+x)^-2
-def f (x : ℝ) := (1+x)^(-2:ℝ)
--- prove that f 0 = 1
-example : f 0 = 1 := by
-  unfold f
-  simp
-
--- define F (x,y) = x^2 + y^2
-def F (x y : ℝ) := x^2 + y^2
-example (x y : ℝ) : F x y = F y x := by
-  unfold F
-  ring
--- define G(x,y) = cos^2(x) + sin^2(y) and prove G 0 0 = 1
-def G (x y : ℝ) := (Real.cos x )^2 + (Real.sin y )^2
-
-example : G 0 0 = 1 := by
-  unfold G
-  simp
-
-def pareto (μ σ ξ : ℝ) := if ξ = 0 then μ / σ + Real.exp ξ else 5
-
--- homework: put definition of GPD probability density function
+-- Definition of PDF
 
 def xi_notzero (ξ μ σ x : ℝ) := (1 / σ) * Real.rpow (1 + ξ * ((x - μ)) / σ) (-1-(1/ξ))
 
@@ -132,7 +98,7 @@ lemma thirdlemma {μ σ ξ x :ℝ } (hσ: 0 ≤ σ) : pdf μ σ ξ x ≥ 0 := by
 
 
 
--- Cumulative distribution function
+-- Definition of CDF (Cumulative distribution function)
 def cdf_xi_notzero (ξ μ σ x : ℝ) :=
   1 - Real.rpow (1 + ξ * (x - μ) / σ) (-1 / ξ)
 
@@ -270,8 +236,7 @@ lemma deriv_cdf_gpd_xi_notzero_hb_ge_zero(ξ μ σ x : ℝ) (hb : 0 < 1 + ξ * (
   exact ne_of_gt hb
 
 
-
--- deriv
+-- Derivative of CDF
 lemma deriv_cdf_gpd_eq_gpf
   (μ σ ξ x : ℝ)
   (hσ : 0 < σ)
@@ -466,7 +431,7 @@ lemma mode_gpd (μ σ ξ x : ℝ) (hσ : 0 < σ) (hξ : -1 ≤ ξ) : -- pdf incr
     
 
 
---median
+-- median
 -- cdf (median) = 1/2
 
 def median (μ σ ξ : ℝ) : ℝ :=
