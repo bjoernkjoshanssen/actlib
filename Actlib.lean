@@ -1,4 +1,5 @@
 import Actlib.CramerLundberg
+import Actlib.ClassicalRiskProcess
 -- import Actlib.Tweedie.TweedieDensity
 import Actlib.Tweedie.Tweedie
 import Actlib.Tweedie.TweedieAux
