@@ -1,0 +1,26 @@
+name: Check Exam P 62
+on:
+  push:
+    branches: [check/exam-p-062]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - run: lake build LeanCert.Tactic
+      - run: lake build Actlib.ExamP.Question062
+      - name: Inspect axioms
+        run: |
+          printf 'import Actlib.ExamP.Question062\n#print axioms Actlib.ExamP.Question062.answer\n' > Audit.lean
+          lake env lean Audit.lean
