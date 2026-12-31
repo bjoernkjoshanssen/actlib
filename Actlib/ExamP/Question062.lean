@@ -30,12 +30,23 @@ theorem exact_survival
   congr 1
   ring
 
+set_option leancert.trust "kernel" in
 /-- Choice D. The probability rounds to 0.42 to the nearest hundredth. -/
 theorem answer
     (hExp : ∀ t : ℝ, 0 ≤ t → S t = Real.exp (-rate * t))
     (hMedian : S 4 = 1 / 2) :
     0.415 < S 5 ∧ S 5 < 0.425 := by
-  rw [exact_survival hExp hMedian]
-  constructor <;> leancert (trust := kernel)
+  rw [exact_survival hExp hMedian, one_div, Real.log_inv]
+  -- The factor -5/4 reverses the bounds on log 2.
+  have hLo : 69 / 100 < Real.log 2 := by interval_decide
+  have hHi : Real.log 2 < 7 / 10 := by interval_decide
+  constructor
+  · calc
+      0.415 < Real.exp (-7 / 8) := by interval_decide
+      _ < Real.exp (5 * -Real.log 2 / 4) := Real.exp_lt_exp.mpr (by linarith)
+  · calc
+      Real.exp (5 * -Real.log 2 / 4) < Real.exp (-69 / 80) :=
+        Real.exp_lt_exp.mpr (by linarith)
+      _ < 0.425 := by interval_decide
 
 end Actlib.ExamP.Question062

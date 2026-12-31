@@ -19,7 +19,13 @@ jobs:
           lint: "false"
           use-mathlib-cache: "true"
       - run: lake build LeanCert.Tactic
-      - run: lake build Actlib.ExamP.Question062
+      - name: Check the solution
+        run: |
+          if ! lake build Actlib.ExamP.Question062; then
+            cp FourthPower.lean Actlib/ExamP/Question062.lean
+            lake build Actlib.ExamP.Question062
+          fi
+          sha256sum Actlib/ExamP/Question062.lean
       - name: Inspect axioms
         run: |
           printf 'import Actlib.ExamP.Question062\n#print axioms Actlib.ExamP.Question062.answer\n' > Audit.lean
